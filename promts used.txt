@@ -1,0 +1,56 @@
+Prompt 1 – Project Planning
+
+“I have a coding challenge where I need to build a website with all the mentioned features. I’ll use Django and Bootstrap. Tell me the high-level idea and step-by-step approach from setup to deployment.”
+
+🧠 ChatGPT explained:
+
+Setup virtual environment, start Django project, create app shop.
+
+Configure templates, static files.
+
+Create models (Products, Order).
+
+Implement views and routes.
+
+Design frontend using Bootstrap.
+
+Add localStorage-based cart logic and checkout page.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+Prompt 2 – Model and Views Setup
+
+“Show me Django models and views for a product listing page with search, pagination, and checkout functionality.”
+
+🧠 ChatGPT provided:
+models.py with Products and Order classes, and complete views.py handling index, detail, and checkout logic.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+Prompt 3 – Frontend Development
+
+“Now generate Bootstrap-based index.html, detail.html, and checkout.html templates connected with Django data and cart functionality.”
+
+🧠 ChatGPT explained and provided:
+
+HTML templates with dynamic data tags ({{ product.title }} etc.)
+
+JavaScript code to handle cart addition and checkout.
+
+LocalStorage logic and Bootstrap integration.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+Prompt 4 – Integration and Routing
+
+“Show me how to connect all these files using urls.py and where to place each file in Django directory.”
+
+🧠 ChatGPT provided:
+
+Correct urls.py mappings
+
+Directory structure
+
+Template and static setup.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+Prompt 5 – Final Polishing
+
+“Now explain this entire project as a professional report — technical architecture, code base explanation, and prompts used.”
+
+🧠 ChatGPT generated:
+This complete document with three well-organized sections for academic or professional submission.
+----------------------------------------------------------------------------------------------------------------------------------------------------

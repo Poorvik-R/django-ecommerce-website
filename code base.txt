@@ -1,0 +1,140 @@
+abcshopping/
+│
+├── shop/
+│   ├── migrations/
+│   ├── templates/
+│   │   └── shop/
+│   │       ├── index.html
+│   │       ├── detail.html
+│   │       └── checkout.html
+│   ├── static/
+│   │   └── shop/
+│   │       └── style.css
+│   ├── models.py
+│   ├── views.py
+│   ├── admin.py
+│   ├── apps.py
+│   └── urls.py (referenced in project urls)
+│
+├── abcshopping/
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+└── manage.py
+.
+.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+models.py
+
+Defines the two main database tables:
+class Products(models.Model):
+    title = models.CharField(max_length=200)
+    price = models.FloatField()
+    discount_price = models.FloatField()
+    category = models.CharField(max_length=200)
+    description = models.TextField()
+    image = models.CharField(max_length=300)
+
+    def __str__(self):
+        return self.title
+
+
+class Order(models.Model):
+    items = models.CharField(max_length=1000)
+    name = models.CharField(max_length=200)
+    email = models.CharField(max_length=200)
+    address = models.CharField(max_length=1000)
+    city = models.CharField(max_length=200)
+    state = models.CharField(max_length=200)
+    zipcode = models.CharField(max_length=200)
+    total = models.CharField(max_length=200)
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+views.py
+
+Handles requests and sends responses:
+
+def index(request):
+    product_objects = Products.objects.all()
+    item_name = request.GET.get('item_name')
+    if item_name:
+        product_objects = product_objects.filter(title__icontains=item_name)
+
+    paginator = Paginator(product_objects, 4)
+    page = request.GET.get('page')
+    product_objects = paginator.get_page(page)
+
+    return render(request, 'shop/index.html', {'product_objects': product_objects})
+----------------------------------------------------------------------------------------------------------------------------------------------------
+Lists products, implements search and pagination.
+
+def detail(request, id):
+    product_object = Products.objects.get(id=id)
+    return render(request, 'shop/detail.html', {'product_object': product_object})
+
+
+🔹 Displays one product.
+
+def checkout(request):
+    if request.method == "POST":
+        order = Order(
+            items=request.POST.get('items', ''),
+            name=request.POST.get('name', ''),
+            email=request.POST.get('email', ''),
+            address=request.POST.get('address', ''),
+            city=request.POST.get('city', ''),
+            state=request.POST.get('state', ''),
+            zipcode=request.POST.get('zipcode', ''),
+            total=request.POST.get('total', '')
+        )
+        order.save()
+
+    return render(request, 'shop/checkout.html')
+
+
+🔹 Handles form submission, saves order to DB.
+
+urls.py
+
+Maps views to paths:
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.index, name='index'),
+    path('<int:id>/', views.detail, name='detail'),
+    path('checkout/', views.checkout, name='checkout'),
+]
+
+Frontend Templates
+🏠 index.html
+
+Displays all products with search, pagination, and “Add to Cart”.
+
+Uses Bootstrap cards and jQuery.
+
+Cart is stored in localStorage.
+
+📦 detail.html
+
+Displays detailed view of a single product.
+
+💳 checkout.html
+
+Retrieves cart data from localStorage.
+
+Displays items, calculates total, and posts data to backend.
+
+JavaScript (Cart Logic)
+
+Adds items to cart stored in browser localStorage.
+
+Updates the cart count dynamically.
+
+Generates checkout list dynamically on the checkout page.
+
+Database Schema (Simplified)
+Table	Fields
+Products	id, title, price, discount_price, category, description, image
+Order	id, items, name, email, address, city, state, zipcode, total
+

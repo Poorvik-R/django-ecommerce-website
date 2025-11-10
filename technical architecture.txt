@@ -1,0 +1,66 @@
+Project Title:
+
+ABC Shopping – Django E-Commerce Website
+.
+Objective:
+
+To design and develop a simple e-commerce web application using Django as the backend framework and Bootstrap for the frontend interface. The system allows users to view products, search for items, add them to a cart, and proceed to checkout with order details.
+
+| Layer    | Technology                                 | Purpose                                       |
+| -------- | ------------------------------------------ | --------------------------------------------- |
+| Frontend | HTML5, CSS3, Bootstrap, JavaScript, jQuery | Responsive UI, interactivity, cart management |
+| Backend  | Django (Python)                            | Business logic, routing, template rendering   |
+| Database | SQLite (default Django DB)                 | Stores product and order data                 |
+| Tools    | Django Admin, VS Code, Git                 | Development, management, and version control  |
+
+System Architecture Overview:
+1. Client Layer (Frontend)
+
+Users interact via a Bootstrap-based interface.
+
+Uses JavaScript + localStorage for client-side cart management.
+
+Checkout form sends data to Django backend via POST request.
+
+2. Application Layer (Backend - Django)
+
+Views handle user requests and responses.
+
+Models define structure for Products and Order.
+
+Templates (HTML) render dynamic data using Django Template Language (DTL).
+
+URL routing connects user actions to backend functions.
+
+3. Data Layer (Database)
+
+SQLite stores:
+
+Product details (title, price, description, etc.)
+
+Order details (user info, purchased items, total)
+
+Workflow:
+
+Homepage (index.html)
+Displays all products with pagination and a search bar.
+JavaScript enables adding items to a cart using localStorage.
+
+Detail Page (detail.html)
+Displays a single product’s full details (image, title, description, price).
+
+Cart and Checkout (checkout.html)
+
+Fetches cart items from localStorage.
+
+Displays total and user details form.
+
+On submission, data is saved to the Order model in the database.
+
+Backend Logic
+
+views.index() – handles product listing, search, and pagination.
+
+views.detail() – fetches product by ID.
+
+views.checkout() – processes order form data via POST and saves it to the database.
